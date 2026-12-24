@@ -1,4 +1,8 @@
+#include <stdbool.h>
 #include <stdint.h>
+#include <stdio.h>
+
+#define LAMP_COUNT 8
 
 /*
     We know that each bit is either a zero or a one. Eight bits together
@@ -83,4 +87,58 @@ void bit_flag() {
     // XOR     --------
     // result  10000011
     reg ^=  (1 << 7);
+}
+
+void lamp_ex(void) {
+    uint8_t leds = 0b11110000;
+    leds |= (1 << 1);
+    leds &= ~(1 << 6);
+
+    const int zero_state = leds & (1 << 0);
+    if (zero_state == 1) printf("ON");
+    else printf("OFF");
+}
+
+bool is_lamp_on(const uint8_t leds, const uint8_t n) {
+    return (leds >> n) & 1;
+}
+
+void print_lamp(const uint8_t leds, const uint8_t n) {
+    if (n > 7) {
+        printf("Invalid index: %u\n", (unsigned) n);
+        return;
+    }
+    printf("%d\n", is_lamp_on(leds, n));
+}
+
+uint8_t count_lamps_on(const uint8_t leds) {
+    uint8_t count = 0;
+    for (uint8_t n = 0; n < LAMP_COUNT; n++) {
+        if (is_lamp_on(leds, n)) {
+            count++;
+        }
+    }
+    return count;
+}
+
+void print_bin(uint8_t n);
+
+void light_dance(void) {
+
+    uint8_t leds = 0b00000000;
+
+    for (uint8_t n = 0; n < LAMP_COUNT; n++) {
+        leds |= (1 << n);
+        print_bin(leds);
+
+        leds &= ~(1 << n);
+    }
+}
+
+void print_bin(const uint8_t n) {
+    printf("0b");
+    for (int8_t i = LAMP_COUNT - 1; i >= 0; i--) {
+        printf("%d", (n >> i) & 1);
+    }
+    printf("\n");
 }
