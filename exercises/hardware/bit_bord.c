@@ -1,3 +1,5 @@
+#include <stdint.h>
+
 /*
 We know that each bit is either a zero or a one. Eight bits together
 make up one byte. Numbering starts from the right, beginning at zero.
@@ -51,3 +53,34 @@ TOGGLE:   reg ^= mask         - Invert bit n.
 READ:     (reg >> n) & 1      - Read the state of bit n.
 */
 
+void bit_flag() {
+    uint8_t reg = 0b00001010;
+
+    // << 0 does nothing.
+    // reg     00001010
+    // mask    00000001
+    // OR      --------
+    // result  00001011 -> 11
+    reg |= 1 << 0;
+    // x << 0   ->  x     shifting by zero: no change
+    // x | 0    ->  x     OR with zero: no change
+    // x | 1    ->  sets bit 0
+    // reg |= (1 << 0);   bit 0
+    // reg |= (1 << 3);   bit 3
+
+
+    // bit:    76543210
+    // reg     00001011
+    // ~mask   11110111
+    // AND     --------
+    // result  00000011
+    reg &= ~(1 << 3);
+
+
+    // bit:    76543210
+    // reg     00000011
+    // mask    10000000
+    // XOR     --------
+    // result  10000011
+    reg ^=  (1 << 7);
+}
