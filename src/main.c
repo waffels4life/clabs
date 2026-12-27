@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-int main() {
+int _main() {
     printf("Should have stuck to Java\n");
     return 0;
 }
